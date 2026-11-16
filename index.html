@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Nível de Tanque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="painel-principal">
+        <div class="tanque-container">
+            
+            <!-- Área interna onde a água sobe e desce -->
+            <div class="area-liquido">
+                <!-- NOVO: Feixe vertical de água caindo do tubo -->
+                <div class="jato-agua" id="jato-agua"></div>
+
+                <div class="agua" id="barra-agua">
+                    <div class="superficie"></div>
+                </div>
+            </div>
+
+            <!-- Sua imagem PNG com transparência por cima -->
+            <img src="tanque.png" alt="Moldura do Tanque" class="moldura-tanque">
+            
+            <div class="visor-porcentagem" id="texto-porcentagem">0%</div>
+        </div>
+
+        <!-- Controles para testes -->
+        <div class="controles">
+            <label for="input-nivel">Nível do Tanque (0 a 100%):</label>
+            <div class="inputs-grupo">
+                <input type="range" id="slider-nivel" min="0" max="100" value="0">
+                <input type="number" id="input-nivel" min="0" max="100" value="0">
+            </div>
+            <div class="botoes-rapidos">
+                <button onclick="atualizarTanque(0)">0%</button>
+                <button onclick="atualizarTanque(10)">10%</button>
+                <button onclick="atualizarTanque(20)">20%</button>
+                <button onclick="atualizarTanque(30)">30%</button>
+                <button onclick="atualizarTanque(50)">50%</button>
+                <button onclick="atualizarTanque(100)">100%</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

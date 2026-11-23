@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Nível de Tanque</title>
+    <title>Simulador Dinâmico de Tanque</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,37 +11,112 @@
     <div class="painel-principal">
         <div class="tanque-container">
             
-            <!-- Área interna onde a água sobe e desce -->
+            <!-- Área interna do líquido -->
             <div class="area-liquido">
-                <!-- NOVO: Feixe vertical de água caindo do tubo -->
                 <div class="jato-agua" id="jato-agua"></div>
-
                 <div class="agua" id="barra-agua">
                     <div class="superficie"></div>
                 </div>
             </div>
 
-            <!-- Sua imagem PNG com transparência por cima -->
+            <!-- Moldura 3D -->
             <img src="tanque.png" alt="Moldura do Tanque" class="moldura-tanque">
             
-            <div class="visor-porcentagem" id="texto-porcentagem">0%</div>
+            <!-- Visor central com porcentagem e litros exatos -->
+            <div class="visor-dados">
+                <div class="visor-porcentagem" id="texto-porcentagem">0%</div>
+                <div class="visor-litros" id="texto-litros">0 / 15.000 L</div>
+            </div>
         </div>
 
-        <!-- Controles para testes -->
-        <div class="controles">
-            <label for="input-nivel">Nível do Tanque (0 a 100%):</label>
-            <div class="inputs-grupo">
-                <input type="range" id="slider-nivel" min="0" max="100" value="0">
-                <input type="number" id="input-nivel" min="0" max="100" value="0">
+        <!-- Painel inferior estilo industrial com as 3 barras -->
+        <div class="painel-controles-industrial">
+            
+            <!-- ========================================================== -->
+            <!-- BARRA 1: VAZÃO DE ENTRADA (Configure a faixa no script.js) -->
+            <!-- ========================================================== -->
+            <div class="controle-card">
+                <div class="controle-topo">
+                    <span class="titulo-controle">
+                        <span class="icone-gota">💧</span> Vazão de entrada
+                    </span>
+                    <button id="btn-toggle-entrada" class="btn-status ativo" onclick="alternarEntrada()">ON</button>
+                </div>
+
+                <div class="linha-precisao">
+                    <span class="valor-destaque" id="label-entrada">5,00 L/s</span>
+                    <div class="campo-decimal">
+                        <input type="text" id="input-entrada" class="input-vazao" value="5,00" inputmode="decimal" aria-label="Vazão de entrada em L/s">
+                        <span class="unidade-mini">L/s</span>
+                    </div>
+                </div>
+
+                <input type="range" id="slider-entrada" class="slider-custom slider-entrada">
+                <div class="escala-ticks" id="escala-entrada">
+                    <span>0 L/s</span>
+                    <span>5 L/s</span>
+                    <span>10 L/s</span>
+                </div>
             </div>
-            <div class="botoes-rapidos">
-                <button onclick="atualizarTanque(0)">0%</button>
-                <button onclick="atualizarTanque(10)">10%</button>
-                <button onclick="atualizarTanque(20)">20%</button>
-                <button onclick="atualizarTanque(30)">30%</button>
-                <button onclick="atualizarTanque(50)">50%</button>
-                <button onclick="atualizarTanque(100)">100%</button>
+
+            <!-- ========================================================== -->
+            <!-- BARRA 2: VAZÃO DE SAÍDA (Configure a faixa no script.js)   -->
+            <!-- ========================================================== -->
+            <div class="controle-card">
+                <div class="controle-topo">
+                    <span class="titulo-controle">
+                        <span class="icone-saida">🚰</span> Vazão de saída
+                    </span>
+                    <button id="btn-toggle-saida" class="btn-status" onclick="alternarSaida()">OFF</button>
+                </div>
+
+                <div class="linha-precisao">
+                    <span class="valor-destaque" id="label-saida">0,00 L/s (3,00 L/s)</span>
+                    <div class="campo-decimal">
+                        <input type="text" id="input-saida" class="input-vazao" value="3,00" inputmode="decimal" aria-label="Vazão de saída em L/s">
+                        <span class="unidade-mini">L/s</span>
+                    </div>
+                </div>
+
+                <input type="range" id="slider-saida" class="slider-custom slider-saida">
+                <div class="escala-ticks" id="escala-saida">
+                    <span>0 L/s</span>
+                    <span>5 L/s</span>
+                    <span>10 L/s</span>
+                </div>
             </div>
+
+            <!-- ========================================================== -->
+            <!-- BARRA 3: VOLUME DO TANQUE (Configure a faixa no script.js) -->
+            <!-- ========================================================== -->
+            <div class="controle-card">
+                <div class="controle-topo">
+                    <span class="titulo-controle">
+                        <span class="icone-tanque">🛢️</span> Volume do tanque
+                    </span>
+                </div>
+
+                <div class="linha-precisao">
+                    <span class="valor-destaque" id="label-capacidade">15.000 L</span>
+                </div>
+
+                <input type="range" id="slider-capacidade" class="slider-custom slider-capacidade">
+                <div class="escala-ticks" id="escala-capacidade">
+                    <span>5.000 L</span>
+                    <span>17.500 L</span>
+                    <span>30.000 L</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Barra auxiliar de velocidade da simulação -->
+        <div class="barra-simulacao">
+            <span>Velocidade do tempo:</span>
+            <button class="btn-vel ativo" onclick="mudarVelocidade(1, this)">1x (Real)</button>
+            <button class="btn-vel" onclick="mudarVelocidade(10, this)">10x</button>
+            <button class="btn-vel" onclick="mudarVelocidade(50, this)">50x (Rápido)</button>
+            <button class="btn-zerar" onclick="zerarTanque()">Esvaziar Tanque</button>
         </div>
     </div>
 
